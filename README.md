@@ -14,22 +14,33 @@ It presents the bare-metal native GNU/Linux port for the **Xiaomi Redmi 9A** (`d
 * **Hero & badges** — project summary and core technologies
 * **Overview** — non-destructive MicroSD boot, Wayland + PowerVR GE8320 GPU, native daemons, and in-kernel power management
 * **Hardware support matrix** — all 17 subsystems with a live client-side filter
+* **Screenshots** — live 720 &times; 1600 device captures (Sxmo desktop, `fastfetch` in `foot`, touch menu)
 * **Repositories** — links to the kernel, rootfs/userspace, `libhybris`, and `gst-droid` repos
+* **Documentation hub** — grouped links to all 26 subsystem guides in `xiaomi-redmi-9a-linux/docs/` (source of truth stays on GitHub)
 * **Custom daemons & tools** — native Rust/C/GDBus stack from `xiaomi-redmi-9a-linux/src/`
 * **Quick Start** — build the rootfs, build `boot-linux.img`, boot via `fastboot`, with copyable commands
 * **Safety notice** — internal eMMC (`/dev/mmcblk0*`) is never touched
 * **Contributing & credits** — hardware test reports, docs, and Antigravity collaboration note
+* **License** — component licenses (kernel GPL-2.0, Sxmo configs AGPL-3.0 / MIT)
 
 Content mirrors [`.github/README.md`](https://github.com/xiaomi-redmi-9a-linux/.github/blob/main/README.md) (the organization profile).
 
 ## Repository layout
 
 ```text
-index.html          Single-page landing page (semantic HTML, no framework)
-assets/styles.css   Responsive dark theme, no external fonts or CDN assets
-assets/site.js      Progressive-enhancement JS: mobile nav, hardware filter, copy buttons
-.nojekyll           Disables Jekyll processing on GitHub Pages
-README.md           This file
+index.html                Single-page landing page (semantic HTML, JSON-LD, OG/Twitter meta)
+assets/styles.css         Responsive dark theme, no external fonts or CDN assets
+assets/site.js            Progressive-enhancement JS: mobile nav, hardware filter, copy buttons
+assets/og-image.png       1200 × 630 social preview card
+assets/sxmo-desktop.png   Sxmo desktop capture (720 × 1600)
+assets/sxmo-fastfetch.png Alpine aarch64 / Linux 4.19 system info in `foot`
+assets/sxmo-menu.png      Touch-friendly Wofi application menu
+robots.txt                Crawler directives + sitemap reference
+sitemap.xml               Canonical URL for search engines
+.nojekyll                 Disables Jekyll processing on GitHub Pages
+README.md                 This file
+
+Screenshots were captured live over SSH from a Redmi 9A using `grim` on the Sway Wayland session.
 ```
 
 Plain HTML/CSS/JS — no build step, no dependencies, and no Jekyll required.
@@ -47,8 +58,12 @@ Then open http://localhost:8000.
 
 1. Edit `index.html` for content, `assets/styles.css` for styling, or `assets/site.js` for interactions.
 2. When hardware support, repositories, daemons, or quick-start commands change in [`xiaomi-redmi-9a-linux/.github`](https://github.com/xiaomi-redmi-9a-linux/.github), update the matching section here to keep the profile and site in sync.
-3. To add device screenshots later, place image files under `assets/` and reference them from `index.html` with relative paths (e.g. `assets/d1-desktop.png`).
+3. To replace or add device screenshots, place image files under `assets/` and reference them from the `#screenshots` gallery in `index.html` with relative paths.
 4. Check that internal `#anchor` links, local asset paths, and the hardware row count stay accurate before committing.
+
+## SEO & metadata
+
+The page includes a canonical URL, descriptive `<title>`/`<meta name="description">`, Open Graph and Twitter Card tags pointing at `assets/og-image.png`, JSON-LD structured data (`Organization`, `WebSite`, `SoftwareApplication`), `robots.txt`, `sitemap.xml`, semantic single-`<h1>` heading hierarchy, and descriptive `alt` text on all screenshots. Update `og-image.png` if the branding or tagline changes.
 
 ## Publishing
 

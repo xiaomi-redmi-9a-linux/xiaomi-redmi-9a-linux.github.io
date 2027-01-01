@@ -192,12 +192,29 @@ pre code { background: none; color: inherit; padding: 0; font-size: .9rem; }
 }
 .empty-state { margin-top: 1rem; color: var(--muted); font-size: .92rem; }
 
+/* Screenshots */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; max-width: 960px; margin-inline: auto; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; transition: border-color .15s ease, transform .15s ease;
+}
+.shot:hover { border-color: var(--accent); transform: translateY(-2px); }
+.shot a { display: block; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; }
+.shot figcaption { padding: .9rem 1rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.shot figcaption strong { display: block; margin-bottom: .2rem; color: var(--text); }
+
 /* Repo cards */
 .repo-card { display: block; color: inherit; transition: border-color .15s ease, transform .15s ease, background .15s ease; }
 .repo-card:hover { text-decoration: none; border-color: var(--accent); background: var(--surface-hover); transform: translateY(-2px); }
 .repo-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .7rem; }
 .repo-name { font: 700 1.02rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #a5d6ff; }
 .repo-head span:last-child { color: var(--accent); font-size: 1.1rem; }
+
+/* Docs index */
+.doc-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.doc-links li::before { content: "\2192  "; color: var(--accent); font-weight: 700; }
+.doc-links a { font: .85rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 
 /* Daemons */
 .daemon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
@@ -243,6 +260,7 @@ pre code { background: none; color: inherit; padding: 0; font-size: .9rem; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); padding: 1.6rem 0; font-size: .87rem; color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 
 @media (max-width: 780px) {
   .nav-toggle { display: flex; }

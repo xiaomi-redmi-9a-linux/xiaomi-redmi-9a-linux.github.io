@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xiaomi-redmi-9a-linux.github.io/sitemap.xml

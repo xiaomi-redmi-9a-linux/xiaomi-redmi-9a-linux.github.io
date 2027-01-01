@@ -4,15 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <title>Xiaomi Redmi 9A Linux — True Native GNU/Linux for the Redmi 9A</title>
-  <meta name="description" content="Native Alpine Linux (aarch64, musl) + Sxmo (Sway Wayland) for the Xiaomi Redmi 9A (blossom / dandelion), booting safely from MicroSD with hardware-accelerated GPU, camera, audio, and cellular.">
+  <title>Xiaomi Redmi 9A Linux | Native Alpine Linux + Sxmo</title>
+  <meta name="description" content="Native Alpine Linux (aarch64, musl) and Sxmo (Sway Wayland) for the Xiaomi Redmi 9A (blossom / dandelion). MicroSD-only boot, eMMC-safe, with PowerVR GE8320 GPU, camera, audio, Wi-Fi, Bluetooth, and LTE.">
+  <meta name="author" content="xiaomi-redmi-9a-linux">
+  <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Xiaomi Redmi 9A Linux">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Xiaomi Redmi 9A Linux">
   <meta property="og:description" content="True Native GNU/Linux for the Xiaomi Redmi 9A — Alpine Linux + Sxmo, MicroSD-only and eMMC-safe.">
   <meta property="og:url" content="https://xiaomi-redmi-9a-linux.github.io/">
+  <meta property="og:image" content="https://xiaomi-redmi-9a-linux.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xiaomi Redmi 9A Linux — Alpine Linux aarch64 with Sxmo Sway Wayland">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xiaomi Redmi 9A Linux">
+  <meta name="twitter:description" content="True Native GNU/Linux for the Xiaomi Redmi 9A — Alpine Linux + Sxmo, MicroSD-only and eMMC-safe.">
+  <meta name="twitter:image" content="https://xiaomi-redmi-9a-linux.github.io/assets/og-image.png">
   <link rel="canonical" href="https://xiaomi-redmi-9a-linux.github.io/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d597f'/%3E%3Crect x='18' y='8' width='28' height='48' rx='5' fill='%230b0f14' stroke='%23fcc624' stroke-width='3'/%3E%3Cpath d='M25 24l6 5-6 5M34 36h6' fill='none' stroke='%23fcc624' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://github.com/xiaomi-redmi-9a-linux#organization",
+        "name": "Xiaomi Redmi 9A Linux",
+        "url": "https://github.com/xiaomi-redmi-9a-linux"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Xiaomi Redmi 9A Linux",
+        "url": "https://xiaomi-redmi-9a-linux.github.io/",
+        "description": "Organization website for the native Alpine Linux + Sxmo port to the Xiaomi Redmi 9A.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://github.com/xiaomi-redmi-9a-linux#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Xiaomi Redmi 9A Linux",
+        "url": "https://xiaomi-redmi-9a-linux.github.io/",
+        "description": "Native Alpine Linux (aarch64, musl) and Sxmo (Sway Wayland) port for the Xiaomi Redmi 9A (blossom / dandelion), booting from MicroSD without touching internal eMMC.",
+        "applicationCategory": "OperatingSystem",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "codeRepository": "https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux",
+        "publisher": { "@id": "https://github.com/xiaomi-redmi-9a-linux#organization" }
+      }
+    ]
+  }
+  </script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -30,7 +74,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="#overview">Overview</a>
         <a href="#hardware">Hardware</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#repositories">Repositories</a>
+        <a href="#docs">Docs</a>
         <a href="#daemons">Daemons</a>
         <a href="#quick-start">Quick Start</a>
         <a class="nav-github" href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
@@ -154,10 +200,40 @@
       </div>
     </section>
 
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 / Screenshots</p>
+          <h2>On the Device</h2>
+          <p class="section-lead">Live 720 &times; 1600 captures from a Redmi 9A running Alpine Linux + Sxmo (Sway Wayland). Click any image to view full size.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="assets/sxmo-desktop.png" target="_blank" rel="noopener noreferrer">
+              <img src="assets/sxmo-desktop.png" alt="Sxmo desktop on the Redmi 9A with status bar and touch navbar" width="720" height="1600" loading="lazy">
+            </a>
+            <figcaption><strong>Sxmo Desktop</strong> Sway Wayland status bar, battery/network indicators, and touch navbar</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/sxmo-fastfetch.png" target="_blank" rel="noopener noreferrer">
+              <img src="assets/sxmo-fastfetch.png" alt="Foot terminal displaying fastfetch system information on Alpine aarch64" width="720" height="1600" loading="lazy">
+            </a>
+            <figcaption><strong>Native Userspace</strong> <code>fastfetch</code> in <code>foot</code> on Alpine <code>aarch64</code> / Linux 4.19</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/sxmo-menu.png" target="_blank" rel="noopener noreferrer">
+              <img src="assets/sxmo-menu.png" alt="Touch-friendly Sxmo application menu over the desktop" width="720" height="1600" loading="lazy">
+            </a>
+            <figcaption><strong>Touch Menu</strong> Wofi application launcher styled for the 720 &times; 1600 touchscreen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="repositories" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">03 / Repositories</p>
+          <p class="section-kicker">04 / Repositories</p>
           <h2>Explore the Project</h2>
           <p class="section-lead">Four repositories make up the complete port, from kernel to userspace.</p>
         </div>
@@ -182,10 +258,72 @@
       </div>
     </section>
 
-    <section id="daemons" class="section section-alt">
+    <section id="docs" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">04 / Native Stack</p>
+          <p class="section-kicker">05 / Documentation</p>
+          <h2>Subsystem Guides</h2>
+          <p class="section-lead">
+            The source of truth is the 26-guide documentation tree in
+            <a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/tree/main/docs" target="_blank" rel="noopener noreferrer"><code>xiaomi-redmi-9a-linux/docs/</code> &#8599;</a>.
+            Jump straight to a topic:
+          </p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Architecture &amp; Wayland</h3>
+            <ul class="doc-links">
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/SYSTEM_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">SYSTEM_ARCHITECTURE.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/wayland.md" target="_blank" rel="noopener noreferrer">wayland.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/SXMO_POWER_MANAGEMENT.md" target="_blank" rel="noopener noreferrer">SXMO_POWER_MANAGEMENT.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/POWER_SAVING.md" target="_blank" rel="noopener noreferrer">POWER_SAVING.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/RELEASE_CHECKPOINT.md" target="_blank" rel="noopener noreferrer">RELEASE_CHECKPOINT.md</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>GPU, Camera &amp; Media</h3>
+            <ul class="doc-links">
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/GPU_ACCELERATION.md" target="_blank" rel="noopener noreferrer">GPU_ACCELERATION.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/GPU_PLAYBACK.md" target="_blank" rel="noopener noreferrer">GPU_PLAYBACK.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/HARDWARE_VIDEO_DECODE.md" target="_blank" rel="noopener noreferrer">HARDWARE_VIDEO_DECODE.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/YOUTUBE_PLAYBACK.md" target="_blank" rel="noopener noreferrer">YOUTUBE_PLAYBACK.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/camera.md" target="_blank" rel="noopener noreferrer">camera.md</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Connectivity &amp; Modem</h3>
+            <ul class="doc-links">
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/wmt-loader.md" target="_blank" rel="noopener noreferrer">wmt-loader.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/wifi-deauth.md" target="_blank" rel="noopener noreferrer">wifi-deauth.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/network.md" target="_blank" rel="noopener noreferrer">network.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/bluetooth.md" target="_blank" rel="noopener noreferrer">bluetooth.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/modem.md" target="_blank" rel="noopener noreferrer">modem.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/gps.md" target="_blank" rel="noopener noreferrer">gps.md</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Audio, Sensors &amp; System</h3>
+            <ul class="doc-links">
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/audio.md" target="_blank" rel="noopener noreferrer">audio.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/sensors.md" target="_blank" rel="noopener noreferrer">sensors.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/haptics.md" target="_blank" rel="noopener noreferrer">haptics.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/time-clock.md" target="_blank" rel="noopener noreferrer">time-clock.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/battery-charging.md" target="_blank" rel="noopener noreferrer">battery-charging.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/display-power.md" target="_blank" rel="noopener noreferrer">display-power.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/elogind-supervision.md" target="_blank" rel="noopener noreferrer">elogind-supervision.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/runtime-stabilization.md" target="_blank" rel="noopener noreferrer">runtime-stabilization.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/kernel-log-cleanup.md" target="_blank" rel="noopener noreferrer">kernel-log-cleanup.md</a></li>
+              <li><a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/blob/main/docs/kernel-netns-sysctl.md" target="_blank" rel="noopener noreferrer">kernel-netns-sysctl.md</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="daemons" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">06 / Native Stack</p>
           <h2>Custom Daemons &amp; Tools</h2>
           <p class="section-lead">
             Built natively for <code>aarch64</code> Alpine (<code>musl</code>) in
@@ -208,7 +346,7 @@
     <section id="quick-start" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">05 / Quick Start</p>
+          <p class="section-kicker">07 / Quick Start</p>
           <h2>Build &amp; Boot</h2>
           <p class="section-lead">Three steps to native Linux on your Redmi 9A with a MicroSD card inserted.</p>
         </div>
@@ -272,7 +410,7 @@ fastboot reboot</code></pre>
     <section class="section">
       <div class="container narrow">
         <div class="section-head">
-          <p class="section-kicker">06 / Community</p>
+          <p class="section-kicker">08 / Community</p>
           <h2>Contributing &amp; Credits</h2>
         </div>
         <p>
@@ -291,12 +429,30 @@ fastboot reboot</code></pre>
         </p>
       </div>
     </section>
+
+    <section id="license" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="section-kicker">09 / License</p>
+          <h2>License</h2>
+          <p class="section-lead">Each component is licensed separately; refer to its repository for full terms.</p>
+        </div>
+        <ul class="daemon-list">
+          <li><strong>Kernel (<code>kernel_xiaomi_blossom_linux</code>)</strong> &mdash; <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GPL-2.0</a></li>
+          <li><strong>Sxmo configs &amp; scripts</strong> &mdash; <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL-3.0</a> / MIT</li>
+          <li><strong>Component license notes</strong> &mdash; <a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux#readme" target="_blank" rel="noopener noreferrer"><code>xiaomi-redmi-9a-linux</code> README &#8599;</a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Xiaomi Redmi 9A Linux &middot; Alpine <code>aarch64</code> + Sxmo</span>
-      <a href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">github.com/xiaomi-redmi-9a-linux &#8599;</a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#license">License</a>
+        <a href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">github.com/xiaomi-redmi-9a-linux &#8599;</a>
+      </nav>
     </div>
   </footer>
 </body>
