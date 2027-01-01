@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <title>Xiaomi Redmi 9A Linux — True Native GNU/Linux for the Redmi 9A</title>
+  <meta name="description" content="Native Alpine Linux (aarch64, musl) + Sxmo (Sway Wayland) for the Xiaomi Redmi 9A (blossom / dandelion), booting safely from MicroSD with hardware-accelerated GPU, camera, audio, and cellular.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xiaomi Redmi 9A Linux">
+  <meta property="og:description" content="True Native GNU/Linux for the Xiaomi Redmi 9A — Alpine Linux + Sxmo, MicroSD-only and eMMC-safe.">
+  <meta property="og:url" content="https://xiaomi-redmi-9a-linux.github.io/">
+  <link rel="canonical" href="https://xiaomi-redmi-9a-linux.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d597f'/%3E%3Crect x='18' y='8' width='28' height='48' rx='5' fill='%230b0f14' stroke='%23fcc624' stroke-width='3'/%3E%3Cpath d='M25 24l6 5-6 5M34 36h6' fill='none' stroke='%23fcc624' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Xiaomi Redmi 9A Linux, back to top">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>Redmi 9A <strong>Linux</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#daemons">Daemons</a>
+        <a href="#quick-start">Quick Start</a>
+        <a class="nav-github" href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Native GNU/Linux &middot; Alpine <code>aarch64</code> &middot; Sxmo (Sway Wayland)</p>
+        <h1>Xiaomi Redmi 9A <span>Linux</span></h1>
+        <p class="hero-lead">
+          True bare-metal GNU/Linux for the <strong>Redmi 9A</strong> (<code>dandelion</code> / <code>blossom</code>)
+          powered by the MediaTek Helio G25 (MT6765). Boots directly from an external MicroSD card,
+          leaving internal eMMC and stock Android untouched.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quick-start">Get Started</a>
+          <a class="btn btn-secondary" href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">Explore on GitHub &#8599;</a>
+        </div>
+        <ul class="badges" aria-label="Project technologies">
+          <li class="badge badge-blue">OS: Alpine Linux aarch64</li>
+          <li class="badge badge-sxmo">UI: Sxmo / Sway Wayland</li>
+          <li class="badge badge-kernel">Kernel: Linux 4.19</li>
+          <li class="badge badge-gpu">GPU: PowerVR GE8320 GLES + Vulkan</li>
+          <li class="badge badge-audio">Audio: PipeWire + MT6357</li>
+          <li class="badge badge-boot">Boot: MicroSD Only (eMMC Safe)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 / Overview</p>
+          <h2>Native Linux, not a chroot</h2>
+          <p class="section-lead">
+            <strong>xiaomi-redmi-9a-linux</strong> maintains the kernel, <code>libhybris</code> patches,
+            native system daemons, and the Alpine Linux + Sxmo rootfs overlay required to run bare-metal
+            Linux on the Redmi 9A.
+          </p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Zero eMMC Risk</h3>
+            <p>
+              Boots via <code>fastboot</code> into a custom Linux 4.19 <code>boot-linux.img</code> and mounts
+              an <code>ext4</code> loopback rootfs from MicroSD (<code>/dev/mmcblk1p1</code> &rarr; <code>/dev/loop0</code>).
+              Remove the SD card and flash stock boot to restore Android immediately.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Wayland + Hardware GPU</h3>
+            <p>
+              Sway (<code>1.12-rc3</code> / <code>wlroots 0.20.2</code>) on <code>vkms</code> zero-copy
+              <code>DISP_OVL</code> scanout with PowerVR GE8320 EGL/GLES 3.2, <code>libhybris-pvr-icd.so</code>
+              Vulkan 1.2 WSI (<code>zwp_linux_dmabuf_v1</code>), and Firefox WebRender.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Lightweight Native Daemons</h3>
+            <p>
+              Purpose-built Rust and C daemons replace heavy Android/Python services for WMT connectivity,
+              BlueZ A2DP/HFP, <code>ModemManager1</code> cellular calls/SMS/data/Dual-SIM, sensor proxying,
+              Camera3 HIDL, GNSS, FM radio, jack/mic routing, and framebuffer power control.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Autonomous Power &amp; Battery</h3>
+            <p>
+              In-kernel MT6357 IR-compensated OCV fuelgauge plus runtime CPU hotplugging and
+              efficiency-core standby (<code>cpu4</code> @ 400 MHz).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">02 / Hardware</p>
+          <h2>Hardware Support Matrix</h2>
+          <p class="section-lead">Every major subsystem of the Redmi 9A is driven natively under Alpine Linux.</p>
+        </div>
+        <div class="table-tools">
+          <label class="search-field">
+            <span class="sr-only">Filter hardware subsystems</span>
+            <input id="hardware-filter" type="search" placeholder="Filter by subsystem, driver, or feature…" autocomplete="off">
+          </label>
+          <span class="row-count" id="hardware-count" aria-live="polite">17 subsystems</span>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th scope="col">Subsystem</th><th scope="col">Implementation</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SoC / CPU</strong></td><td>MediaTek MT6765 (Helio G25)</td><td><span class="status">Working</span></td><td>8&times; Cortex-A53 up to 2.0 GHz with DVFS</td></tr>
+              <tr><td><strong>Display &amp; Wayland</strong></td><td><code>vkms</code> zero-copy <code>DISP_OVL</code> + Sway</td><td><span class="status">Working</span></td><td>720 &times; 1600 @ 60 Hz, PowerVR <code>gles2</code> compositing, <code>wofi</code> touch menus, <code>sxmo-clock</code>, <code>sxmo-navbar</code>, <code>wvkbd-mobintl</code></td></tr>
+              <tr><td><strong>3D GPU &amp; Vulkan</strong></td><td>PowerVR Rogue GE8320 (DDK <code>1.13@5776728</code>)</td><td><span class="status">Working</span></td><td>EGL/GLES 3.2, Vulkan 1.2 (<code>libhybris-pvr-icd.so</code>), Firefox WebRender, 650 MHz DVFS</td></tr>
+              <tr><td><strong>HW Video Decode</strong></td><td><code>droidvdec</code> + vendor HIDL OMX</td><td><span class="status">Working</span></td><td>H.264 up to 1080p (<code>hwvideo-player-wl</code>), <code>mpv</code> fallback for VP9/HEVC/AV1</td></tr>
+              <tr><td><strong>Touchscreen</strong></td><td>Novatek NT36572 multi-touch</td><td><span class="status">Working</span></td><td>Firmware embedded in kernel image, <code>lisgd</code> gestures, <code>mtk-fb-blank</code> sleep</td></tr>
+              <tr><td><strong>Audio, Mic &amp; In-Call</strong></td><td>MT6357 ALSA SoC + PipeWire (S16LE)</td><td><span class="status">Working</span></td><td>Speaker, earpiece, 3.5 mm jack + headset mic (<code>sxmo_jackmon</code>), built-in mic (<code>alsa_input.mtk-mic</code>), <code>sxmo_modemaudio.sh</code></td></tr>
+              <tr><td><strong>Camera &amp; Gallery</strong></td><td>MTK Camera3 HIDL (<code>camera-app</code>, <code>gallery-app</code>)</td><td><span class="status">Working</span></td><td>Rear 13 MP &amp; Front 5 MP, zero-copy Wayland EGL viewfinder (<code>EGL_NATIVE_BUFFER_ANDROID</code> + <code>GL_TEXTURE_EXTERNAL_OES</code>), tap-to-focus (<code>CN3927AF</code>), PNG photos, H.264/AAC MP4 video recording, Gallery viewer</td></tr>
+              <tr><td><strong>Flashlight / Torch</strong></td><td><code>torch-light0</code> (<code>sy7803</code>)</td><td><span class="status">Working</span></td><td>Sxmo Context Menu toggle (<code>sxmo_flashtoggle.sh</code>)</td></tr>
+              <tr><td><strong>FM Radio</strong></td><td>MT6631 FM receiver (<code>mtk_fm</code>)</td><td><span class="status">Working</span></td><td>Native Rust GTK3 touch app (<code>fm_radio_gui</code>), 100 kHz seek/scan, speaker &amp; headphone routing</td></tr>
+              <tr><td><strong>GPS / GNSS &amp; Nav</strong></td><td>MT6765 <code>mnld</code> + GNSS HIDL 2.0 (<code>gnss-bridge</code>)</td><td><span class="status">Working</span></td><td><code>/dev/ttyGNSS</code> NMEA PTY, <code>gpsd</code>, OSM + OSRM navigation (<code>nav-app</code>)</td></tr>
+              <tr><td><strong>Wi-Fi &amp; Hotspot</strong></td><td>MediaTek WMT SDIO (<code>wlan0</code>, <code>ap0</code>, <code>p2p0</code>)</td><td><span class="status">Working</span></td><td><code>mtk-wmt-loader</code>, <code>wpa_supplicant</code>, <code>nl80211</code> <code>nmcli</code> bridge, <code>wifi-hotspot</code> (<code>hostapd</code> + NAT), Wi-Fi Direct</td></tr>
+              <tr><td><strong>Bluetooth</strong></td><td>MediaTek MT6631 Bluetooth 5.0</td><td><span class="status">Working</span></td><td>BlueZ 5.86 via <code>mtk-bt-bridge</code> (H4 framing), PipeWire A2DP/HFP (<code>pipewire-spa-bluez</code>)</td></tr>
+              <tr><td><strong>Cellular Modem</strong></td><td>MT6765 <code>MD1</code> LTE (<code>mtk-mm-bridge</code>)</td><td><span class="status">Working</span></td><td><code>org.freedesktop.ModemManager1</code> D-Bus bridge for <code>mmcli</code>/Sxmo CS calls, SMS, Dual-SIM (<code>sim1</code>/<code>sim2</code>), <code>ccmni0</code> data</td></tr>
+              <tr><td><strong>Sensors</strong></td><td><code>net.hadess.SensorProxy</code> (<code>mtk-sensor-proxy</code>)</td><td><span class="status">Working</span></td><td>Accelerometer, ALS, proximity; <code>sxmo_adaptivebrightness.sh</code> &amp; <code>sxmo_autorotate.sh</code></td></tr>
+              <tr><td><strong>Haptics</strong></td><td>MT6357 <code>regulator_vibrator</code></td><td><span class="status">Working</span></td><td>Non-root <code>video</code> group permissions, <code>sxmo_vibrate</code></td></tr>
+              <tr><td><strong>Battery &amp; Power</strong></td><td>In-kernel MT6357 fuelgauge + hotplug</td><td><span class="status">Working</span></td><td>IR-compensated OCV tracking, screen-off <code>cpu4</code> @ 400 MHz standby</td></tr>
+              <tr><td><strong>USB Gadget</strong></td><td>ConfigFS RNDIS, FunctionFS MTP &amp; ACM</td><td><span class="status">Working</span></td><td><code>usb-tether</code> (<code>172.16.42.1</code>), <code>usb-mtp</code> (<code>umtprd</code>), serial console (<code>/dev/ttyGS0</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="hardware-empty" hidden>No subsystems match that filter.</p>
+      </div>
+    </section>
+
+    <section id="repositories" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 / Repositories</p>
+          <h2>Explore the Project</h2>
+          <p class="section-lead">Four repositories make up the complete port, from kernel to userspace.</p>
+        </div>
+        <div class="grid grid-2">
+          <a class="repo-card" href="https://github.com/xiaomi-redmi-9a-linux/kernel_xiaomi_blossom_linux" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><span class="repo-name">kernel_xiaomi_blossom_linux</span><span aria-hidden="true">&#8599;</span></div>
+            <p>Linux 4.19 kernel for Redmi 9A (<code>blossom_linux_defconfig</code>) with PowerVR Rogue DDK <code>1.13</code>, autonomous MT6357 fuelgauge, VKMS zero-copy <code>DISP_OVL</code> scanout, CMDQ compat, embedded firmware, early initramfs, and <code>boot-linux.img</code> build/flash tools.</p>
+          </a>
+          <a class="repo-card" href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><span class="repo-name">xiaomi-redmi-9a-linux</span><span aria-hidden="true">&#8599;</span></div>
+            <p>Alpine Linux + Sxmo Wayland rootfs overlay, native Rust &amp; C userspace daemons (<code>src/</code>), standalone <code>linux-rootfs.ext4</code> builder (<code>scripts/</code>), and hardware subsystem docs (<code>docs/</code>).</p>
+          </a>
+          <a class="repo-card" href="https://github.com/xiaomi-redmi-9a-linux/libhybris" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><span class="repo-name">libhybris</span><span aria-hidden="true">&#8599;</span></div>
+            <p>Patched <code>libhybris</code> fork adding 64-bit <code>musl</code> libc hooks, Android 10/11 dynamic linker relocation support, and direct <code>/dev/fb0</code> double-buffered gralloc fallback for Treble HALs.</p>
+          </a>
+          <a class="repo-card" href="https://github.com/xiaomi-redmi-9a-linux/gst-droid" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><span class="repo-name">gst-droid</span><span aria-hidden="true">&#8599;</span></div>
+            <p>GStreamer 1.0 Android camera &amp; hardware codec integration stack (<code>droidmedia</code>, <code>nemo-gst-interfaces</code>, <code>gst-droid</code>).</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="daemons" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">04 / Native Stack</p>
+          <h2>Custom Daemons &amp; Tools</h2>
+          <p class="section-lead">
+            Built natively for <code>aarch64</code> Alpine (<code>musl</code>) in
+            <a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/tree/main/src" target="_blank" rel="noopener noreferrer"><code>xiaomi-redmi-9a-linux/src/</code> &#8599;</a>.
+          </p>
+        </div>
+        <ul class="daemon-list">
+          <li><strong><code>mtk-wmt-loader</code></strong> <span class="lang">Rust</span> &mdash; MediaTek MT6765/MT6631 STP &amp; firmware loader.</li>
+          <li><strong><code>mtk-bt-bridge</code></strong> <span class="lang">Rust</span> &mdash; Bridges <code>/dev/stpbt</code> to BlueZ 5.86 over <code>/dev/vhci</code> with H4 framing and controller quirks.</li>
+          <li><strong><code>mtk-mm-bridge</code></strong> <span class="lang">C / GDBus</span> &mdash; <code>org.freedesktop.ModemManager1</code> bridge over <code>/dev/radio/pttycmd1</code>/<code>ptty2cmd1</code>, <code>pttynoti</code> URCs, and <code>ccmni0</code>.</li>
+          <li><strong><code>mtk-sensor-proxy</code></strong> <span class="lang">Rust</span> &mdash; Exposes accelerometer, ALS, and proximity over <code>net.hadess.SensorProxy</code>.</li>
+          <li><strong><code>camera-app</code> &amp; <code>gallery-app</code></strong> <span class="lang">C++ / C</span> &mdash; Wayland Camera3 viewfinder (photo + H.264/AAC MP4 video) and photo/video gallery.</li>
+          <li><strong><code>gnss-bridge</code> &amp; <code>nav-app</code></strong> <span class="lang">C++</span> &mdash; HIDL GNSS NMEA bridge (<code>/dev/ttyGNSS</code>) and touch OSM/OSRM navigation.</li>
+          <li><strong><code>fm_radio_gui</code> &amp; <code>mtk_fm</code></strong> <span class="lang">Rust GTK3 + C</span> &mdash; Touch-friendly FM radio UI and <code>tinyalsa</code> hardware tuner/routing daemon.</li>
+          <li><strong><code>sxmo_jackmon</code>, <code>sxmo-clock</code>, <code>sxmo-navbar</code>, <code>mtk-fb-blank</code></strong> <span class="lang">C</span> &mdash; Jack/mic routing, Wayland desktop clock &amp; navbar, and display sleep control.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="quick-start" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">05 / Quick Start</p>
+          <h2>Build &amp; Boot</h2>
+          <p class="section-lead">Three steps to native Linux on your Redmi 9A with a MicroSD card inserted.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-body">
+              <h3>Build the rootfs</h3>
+              <p>Clone <code>xiaomi-redmi-9a-linux</code>, build <code>linux-rootfs.ext4</code>, and copy it to your MicroSD card (<code>/dev/mmcblk1p1</code>).</p>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy rootfs build commands">Copy</button>
+                <pre><code>git clone https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux.git
+cd xiaomi-redmi-9a-linux
+./scripts/build-alpine-rootfs.sh</code></pre>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-body">
+              <h3>Build <code>boot-linux.img</code></h3>
+              <p>Compile the kernel and package the boot image from <code>kernel_xiaomi_blossom_linux</code>.</p>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy kernel build commands">Copy</button>
+                <pre><code>git clone https://github.com/xiaomi-redmi-9a-linux/kernel_xiaomi_blossom_linux.git
+cd kernel_xiaomi_blossom_linux
+./build.sh kernel &amp;&amp; ./build.sh boot</code></pre>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-body">
+              <h3>Boot via Fastboot</h3>
+              <p>Flash the boot image and reboot with the MicroSD card inserted.</p>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy fastboot commands">Copy</button>
+                <pre><code>fastboot flash boot out/boot-linux.img
+fastboot reboot</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="docs-link">
+          Full step-by-step instructions and subsystem architecture docs live in
+          <a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/tree/main/docs" target="_blank" rel="noopener noreferrer"><code>xiaomi-redmi-9a-linux/docs/</code> &#8599;</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container narrow">
+        <aside class="callout callout-safe">
+          <h2>Safety &amp; Non-Destructive Boot</h2>
+          <p>
+            The kernel initramfs, rootfs builder, and installer scripts are engineered
+            <strong>never to touch, mount, or modify internal eMMC (<code>/dev/mmcblk0*</code>)</strong>.
+            Your stock Android/MIUI installation and userdata remain intact on internal storage.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="section-kicker">06 / Community</p>
+          <h2>Contributing &amp; Credits</h2>
+        </div>
+        <p>
+          Issues, PRs, and hardware test reports are welcome &mdash; especially for
+          <strong>Redmi 9A (<code>blossom</code> / <code>dandelion</code>)</strong> and sibling
+          <strong>MT6765 / MT6762</strong> devices (<code>angelica</code>, <code>cattail</code>).
+          Please check the subsystem documentation in
+          <a href="https://github.com/xiaomi-redmi-9a-linux/xiaomi-redmi-9a-linux/tree/main/docs" target="_blank" rel="noopener noreferrer"><code>xiaomi-redmi-9a-linux/docs/</code> &#8599;</a>
+          before opening pull requests.
+        </p>
+        <p class="credits">
+          This port was co-engineered in collaboration with <strong>Antigravity (Google DeepMind)</strong>
+          across kernel driver bring-up (CMDQ compat ioctls, VKMS zero-copy <code>DISP_OVL</code> scanout,
+          MT6357 fuelgauge), 64-bit <code>musl</code> <code>libhybris</code> adaptation, native Rust/C daemon
+          development, and Sxmo/Wayland/PipeWire system integration.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Xiaomi Redmi 9A Linux &middot; Alpine <code>aarch64</code> + Sxmo</span>
+      <a href="https://github.com/xiaomi-redmi-9a-linux" target="_blank" rel="noopener noreferrer">github.com/xiaomi-redmi-9a-linux &#8599;</a>
+    </div>
+  </footer>
+</body>
+</html>
